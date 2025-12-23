@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>ADALET BÜROSU - Ürünler</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/favicon.ico" rel="icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .category-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .category-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .category-item:hover {
+            background: #f8f9fa;
+            border-left-color: #667eea;
+        }
+
+        .category-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .subcategory-list {
+            display: none;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .subcategory-list.show {
+            display: block;
+        }
+
+        .subcategory-item {
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .subcategory-item:hover {
+            background: #e9ecef;
+        }
+
+        .subcategory-item.active {
+            background: #764ba2;
+            color: white;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-list-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .product-list-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .view-toggle {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .view-toggle button {
+            border: none;
+            background: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .view-toggle button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .pagination-container button {
+            padding: 8px 15px;
+            border: 1px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination-container button:hover,
+        .pagination-container button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pagination-container button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .sort-controls {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        table.product-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table.product-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        table.product-table th:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .sort-icon {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 bg-secondary d-none d-lg-block">
+                <a href="index.html" class="navbar-brand w-100 h-100 m-0 p-0 d-flex align-items-center justify-content-center">
+                    <h1 class="m-0 display-4 text-primary text-uppercase">ADALET</h1>
+                </a>
+            </div>
+            <div class="col-lg-9">
+                <div class="row bg-white border-bottom d-none d-lg-flex">
+                    <div class="col-lg-7 text-left">
+                        <div class="h-100 d-inline-flex align-items-center py-2 px-3">
+                            <i class="fa fa-envelope text-primary mr-2"></i>
+                            <small>info@adaletburosu.com.tr</small>
+                        </div>
+                        <div class="h-100 d-inline-flex align-items-center py-2 px-2">
+                            <i class="fa fa-phone-alt text-primary mr-2"></i>
+                            <small>+90 555 123 45 67</small>
+                        </div>
+                    </div>
+                </div>
+                <nav class="navbar navbar-expand-lg bg-white navbar-light p-0">
+                    <a href="index.html" class="navbar-brand d-block d-lg-none">
+                        <h1 class="m-0 display-4 text-primary text-uppercase">ADALET</h1>
+                    </a>
+                    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                        <div class="navbar-nav mr-auto py-0">
+                            <a href="index.html" class="nav-item nav-link">ANASAYFA</a>
+                            <a href="about.html" class="nav-item nav-link">HAKKIMIZDA</a>
+                            <a href="products.html" class="nav-item nav-link active">ÜRÜNLER</a>
+                            <a href="contact.html" class="nav-item nav-link">İLETİŞİM</a>
+                        </div>
+                        <div id="user-action-container" class="d-none d-lg-flex align-items-center">
+                            <a href="login.html" class="btn btn-secondary mr-3">GİRİŞ YAP</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <h1 class="mb-4 text-center text-primary">ÜRÜN KATALOĞU</h1>
+            
+            <div class="row">
+                <!-- LEFT SIDEBAR - CATEGORIES -->
+                <div class="col-lg-3">
+                    <div class="category-sidebar">
+                        <h5 class="mb-4"><i class="fas fa-filter mr-2"></i> Kategoriler</h5>
+                        <div id="categoryAccordion">
+                            <!-- Categories will be loaded here dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT CONTENT - PRODUCTS -->
+                <div class="col-lg-9">
+                    <!-- CONTROLS -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="view-toggle">
+                            <button id="gridViewBtn" class="active">
+                                <i class="fas fa-th mr-1"></i> Grid
+                            </button>
+                            <button id="listViewBtn">
+                                <i class="fas fa-list mr-1"></i> Liste
+                            </button>
+                            <button id="tableViewBtn">
+                                <i class="fas fa-table mr-1"></i> Tablo
+                            </button>
+                        </div>
+                        <div class="sort-controls">
+                            <label class="mb-0 mr-2">Sıralama:</label>
+                            <select id="sortSelect" class="form-control form-control-sm d-inline-block" style="width: auto;">
+                                <option value="name-asc">İsim (A-Z)</option>
+                                <option value="name-desc">İsim (Z-A)</option>
+                                <option value="price-asc">Fiyat (Düşük-Yüksek)</option>
+                                <option value="price-desc">Fiyat (Yüksek-Düşük)</option>
+                                <option value="stock-desc">Stok (Çok-Az)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCTS CONTAINER -->
+                    <div id="productsContainer">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="pagination-container" id="paginationContainer">
+                        <!-- Pagination will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="container-fluid bg-secondary text-white pt-5 px-sm-3 px-md-5">
+        <div class="row p-4">
+            <div class="col-md-6 text-center text-md-left">
+                <p class="m-0 text-white">&copy; <a class="font-weight-bold" href="#">ADALET Hukuk Bürosu</a>. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products-display.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
